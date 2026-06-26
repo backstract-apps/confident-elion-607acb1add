@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: confident-elion-607acb1add-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-ddba43-coll-549d2c812eeb49b3bc5fe63bd9ba9d99/ # e.g. /infallible-naveen-... confident-elion-607acb1add/
+  scaleTargetRef:
+    name: confident-elion-607acb1add-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: confident-elion-607acb1add-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

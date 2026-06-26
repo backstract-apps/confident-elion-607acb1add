@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: confident-elion-607acb1add-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: confident-elion-607acb1add
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
